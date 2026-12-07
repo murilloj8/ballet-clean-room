@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createInitialState,getProfile,ensureDay,getProgress,toggleTask,weeklySummary,reorder,buyCosmetic,setEquipped,normalizeState,todayKey} from "../core.js";
+test("new state includes one profile and five starter stages",()=>{const s=createInitialState(),p=getProfile(s);assert.equal(s.profiles.length,1);assert.equal(p.stages.length,5);assert.equal(getProgress(p).total,15);});
+test("task completion awards a star and stage completion awards a ribbon",()=>{const p=getProfile(createInitialState()),stage=p.stages[0];for(let i=0;i<stage.tasks.length;i++)toggleTask(p,stage.id,i);assert.equal(p.wallet.stars,3);assert.equal(p.wallet.ribbons,1);assert.equal(getProgress(p).done,3);});
+test("unchecking a task removes completion but does not revoke earned star",()=>{const p=getProfile(createInitialState()),s=p.stages[0];toggleTask(p,s.id,0);toggleTask(p,s.id,0);assert.equal(getProgress(p).done,0);assert.equal(p.wallet.stars,1);});
+test("history is maintained by date",()=>{const p=getProfile(createInitialState());ensureDay(p,"2026-01-01");toggleTask(p,p.stages[0].id,0,"2026-01-02");assert.equal(getProgress(p,"2026-01-01").done,0);assert.equal(getProgress(p,"2026-01-02").done,1);});
+test("weekly summary returns seven daily rows",()=>{const p=getProfile(createInitialState());assert.equal(weeklySummary(p,new Date("2026-05-20T12:00:00")).length,7);});
+test("reorder moves an item",()=>{const a=["a","b","c"];reorder(a,0,2);assert.deepEqual(a,["b","c","a"]);});
+test("cosmetic unlock and equip require sufficient stars",()=>{const p=getProfile(createInitialState());assert.throws(()=>buyCosmetic(p,"lilac-slippers"));p.wallet.stars=20;assert.equal(buyCosmetic(p,"lilac-slippers"),true);setEquipped(p,"lilac-slippers");assert.equal(p.wardrobe.equipped,"lilac-slippers");});
+test("backup normalization rejects malformed input and preserves profile data",()=>{const s=createInitialState();s.profiles[0].wallet.stars=42;const n=normalizeState(JSON.parse(JSON.stringify(s)));assert.equal(getProfile(n).wallet.stars,42);assert.throws(()=>normalizeState({}));});
+test("date key uses local calendar date",()=>{assert.match(todayKey(new Date(2026,0,2)),/^2026-01-02$/);});

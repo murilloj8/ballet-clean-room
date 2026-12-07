@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8eaf2">
+<meta name="description" content="A graceful, ballet-inspired way to make room care feel rewarding.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>Ballet Room Studio</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Ballet Room Studio home"><span class="brand-icon">✧</span><span>BALLET ROOM <em>STUDIO</em></span></a>
+  <div class="top-actions"><button class="icon-button" id="switchProfileBtn" aria-label="Switch child profile">👧 <span id="profileName">My Studio</span></button><button class="icon-button" id="parentOpenBtn">Parent Studio ⚙</button></div>
+</header>
+<main class="shell">
+  <section class="hero panel">
+    <div class="hero-copy">
+      <p class="eyebrow">A little grace. A little sparkle. A lovely space.</p>
+      <h1>Welcome to your<br><span>beautiful debut.</span></h1>
+      <p id="welcomeText" class="lead">Every little task is a graceful step toward a room that shines.</p>
+      <div class="hero-buttons"><button class="button primary" id="beginBtn">Begin my routine <span>✦</span></button><button class="button secondary" id="focusBtn">⏱ Focus timer</button></div>
+      <div class="hero-note">There is no need to rush. Progress is the performance. ♡</div>
+    </div>
+    <div class="stage-art" aria-label="Original illustrated ballerina in a graceful pose">
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <span class="star star-a">✧</span><span class="star star-b">✦</span><span class="star star-c">✧</span>
+      <svg class="ballerina" viewBox="0 0 260 330" role="img" aria-label="Illustration of a ballerina in a pink tutu">
+        <defs><linearGradient id="tutu" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f9c5dc"/><stop offset="1" stop-color="#dba8d5"/></linearGradient><linearGradient id="dress" x1="0" x2="1"><stop stop-color="#e9a9c9"/><stop offset="1" stop-color="#c58fc4"/></linearGradient></defs>
+        <path d="M122 87 C91 67 74 42 91 27 C108 13 126 31 132 48 C137 24 159 10 173 25 C190 44 163 74 141 91" fill="#6c4a5f"/>
+        <circle cx="132" cy="78" r="25" fill="#f1c5aa"/><path d="M110 76 Q114 47 145 54 Q159 63 155 78 Q139 68 125 72 Q117 79 110 76" fill="#69495f"/>
+        <path d="M117 101 Q132 94 147 103 L158 157 Q132 170 108 157Z" fill="url(#dress)"/>
+        <path d="M110 151 Q130 163 158 151 Q179 171 196 191 Q163 204 131 195 Q98 204 68 189 Q90 166 110 151" fill="url(#tutu)" stroke="#d69aba" stroke-width="2"/>
+        <path d="M73 185 Q130 205 192 186 M83 194 Q130 214 181 195 M98 201 Q130 217 166 203" fill="none" stroke="#fff3fa" stroke-width="4" stroke-linecap="round"/>
+        <path d="M117 110 Q92 104 69 81 Q60 73 54 83 Q52 91 66 101 L112 137" fill="none" stroke="#f1c5aa" stroke-width="12" stroke-linecap="round"/>
+        <path d="M148 109 Q178 83 190 57 Q195 47 204 54 Q210 62 202 75 L160 137" fill="none" stroke="#f1c5aa" stroke-width="12" stroke-linecap="round"/>
+        <path d="M120 190 Q115 227 91 258 Q82 271 69 269 Q61 264 71 253 L104 190" fill="none" stroke="#f1c5aa" stroke-width="13" stroke-linecap="round"/>
+        <path d="M147 190 Q157 222 182 242 Q195 252 209 244 Q215 237 202 231 L162 184" fill="none" stroke="#f1c5aa" stroke-width="13" stroke-linecap="round"/>
+        <path d="M64 270 Q53 279 43 275 Q39 270 48 264 L68 258" fill="none" stroke="#d98db7" stroke-width="6" stroke-linecap="round"/>
+        <path d="M204 244 Q217 250 222 243 Q225 236 214 234 L201 230" fill="none" stroke="#d98db7" stroke-width="6" stroke-linecap="round"/>
+        <path d="M119 112 Q132 121 147 112" fill="none" stroke="#fff0f7" stroke-width="3"/>
+      </svg>
+      <div class="art-caption">Your room is your stage</div>
+    </div>
+  </section>
+
+  <section class="overview-grid">
+    <article class="progress-panel panel">
+      <div class="panel-heading"><div><p class="eyebrow">Today's performance</p><h2 id="progressHeading">You're off to a lovely start</h2></div><div class="percent" id="progressPercent">0%</div></div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div class="stat-row"><div><strong id="taskStat">0 / 15</strong><span>tasks complete</span></div><div><strong id="starStat">0</strong><span>stars earned today</span></div><div><strong id="ribbonStat">0</strong><span>ribbons earned</span></div></div>
+    </article>
+    <article class="reward-panel panel"><div class="reward-top"><span class="eyebrow">Your keepsake box</span><span class="trophy">🏆</span></div><h2 id="rewardTitle">Every effort sparkles</h2><p id="rewardCopy">Complete tasks to collect stars and earn beautiful ballet keepsakes.</p><div class="reward-chips" id="rewardChips"></div><button class="text-button" id="wardrobeBtn">Visit my ballet wardrobe →</button></article>
+  </section>
+
+  <section class="section-title"><div><p class="eyebrow">Your routine</p><h2>Five graceful stages</h2><p>Tap each task as you complete it. Your progress will grow with every step.</p></div><button class="button small secondary" id="showAllBtn">Show all stages</button></section>
+  <section id="stageList" class="stage-list" aria-live="polite"></section>
+
+  <section id="timerPanel" class="timer-panel panel hidden">
+    <div class="timer-head"><div><p class="eyebrow">A little focused practice</p><h2>Focus timer</h2><p>Work at your own pace. Every effort counts.</p></div><button class="icon-button" id="closeTimerBtn" aria-label="Close timer">✕</button></div>
+    <div class="timer-face" id="timerDisplay">10:00</div>
+    <div class="timer-config"><label>Minutes <input id="timerMinutes" type="number" min="1" max="120" value="10"></label><label class="check-label"><input id="timerSound" type="checkbox"> Gentle chime</label></div>
+    <div class="timer-actions"><button class="button primary" id="timerStartBtn">Start</button><button class="button secondary" id="timerPauseBtn">Pause</button><button class="button secondary" id="timerResetBtn">Reset</button><button class="button secondary" id="timerFullBtn">Full screen</button></div>
+    <p id="timerStatus" class="timer-status">Ready when you are.</p>
+  </section>
+</main>
+<footer>Made for little moments of effort and big moments of pride. <span>✧</span></footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header"><div><p class="eyebrow" id="modalEyebrow">Ballet Room Studio</p><h2 id="modalTitle">Parent Studio</h2></div><button class="icon-button" id="modalCloseBtn" aria-label="Close dialog">✕</button></div>
+    <div id="modalContent"></div>
+  </section>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
